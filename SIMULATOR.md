@@ -109,7 +109,7 @@ docker compose up -d --build            # from source, on the plant-floor networ
 
 Fuuz has no i3X driver; the gateway's **HTTP Client** driver reaches it, the same way the MTConnect CNCs are
 read (see `../mtconnect-cnc/fuuz/README.md` for the full working pattern: devices, edge poll flow, HTTP
-Server ingest, package). The Fuuz package is [fuuz/](fuuz/README.md) (`simsI3x`): the snapshot poll below.
+Server ingest, package). The Fuuz package is [fuuz/](https://github.com/Fuuz-Deployment/fuuz-plant-sim/tree/main/sims/apps/i3x-packaging/fuuz/README.md) (`simsI3x`): the snapshot poll below.
 
 1. **Device:** an HTTP Client device on the `plant-floor` gateway with base URL `http://i3x-line3:8000/v1`
    (or `http://172.30.0.71:8000/v1`), plus an `Authorization: Bearer …` header if a token is set.
