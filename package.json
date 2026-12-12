@@ -1,5 +1,5 @@
 {
-  "name": ".",
+  "name": "factory-sim-i3x-packaging-line",
   "version": "1.2.0",
   "private": true,
   "type": "module",
@@ -18,6 +18,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Fuuz-Deployment/."
+    "url": "https://github.com/Fuuz-Deployment/factory-sim-i3x-packaging-line"
   }
 }
