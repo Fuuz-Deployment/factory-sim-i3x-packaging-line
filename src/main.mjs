@@ -8,7 +8,7 @@
  */
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { startSim } from '@plant-sim/sim-core';
+import { startSim } from '@fuuz-sims/sdk';
 import { startServer } from './server/index.mjs';
 import { validateAddress, validateModel } from './i3x/space.mjs';
 

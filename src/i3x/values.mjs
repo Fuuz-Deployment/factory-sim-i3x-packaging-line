@@ -11,7 +11,7 @@
  * History: a ring buffer per element (leaves on each change; compositions once per change batch),
  * trimmed to settings.historyMinutes and settings.historyMaxPoints.
  */
-import { jsonValue } from '@plant-sim/sim-core';
+import { jsonValue } from '@fuuz-sims/sdk';
 
 export const iso = ms => new Date(ms).toISOString();
 const Q = { good: 'Good', uncertain: 'Uncertain', bad: 'Bad' };

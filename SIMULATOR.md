@@ -102,7 +102,7 @@ always open), `stream` (`allow` / `refuse` → 501), `historyMinutes`, `historyM
 ```powershell
 node src/main.mjs                      # UI http://localhost:8080, i3X http://localhost:8000/v1
 npm test                               # 24 tests over HTTP: discovery, values, history, writes, faults, auth, subscriptions, SSE
-docker compose -f apps/i3x-packaging/docker-compose.yml up -d --build     # from sims/ (or the root compose)
+docker compose up -d --build            # from source, on the plant-floor network
 ```
 
 ## How Fuuz can consume it

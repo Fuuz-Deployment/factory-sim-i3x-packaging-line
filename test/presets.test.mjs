@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { validateConfig } from '@plant-sim/sim-core';
+import { validateConfig } from '@fuuz-sims/sdk';
 import { validateAddress, validateModel, buildSpace } from '../src/i3x/space.mjs';
 import { validateSettings } from '../src/main.mjs';
 
