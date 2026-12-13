@@ -30,7 +30,16 @@
         "body": "Factory Sim i3X Packaging Line Package adds the devices, data flows and i3X Packaging Line Dashboard, already pointed at this simulator."
       }
     ],
-    "screenshots": []
+    "screenshots": [
+      {
+        "file": "images/photo-1.jpg",
+        "caption": "Reference photo: bottles moving through a bottling line. Photo: Waldemar Brandt on Unsplash."
+      },
+      {
+        "file": "images/photo-2.jpg",
+        "caption": "Reference photo: bottle caps on a packaging line. Photo: Alexandr Popadin on Unsplash."
+      }
+    ]
   },
   "pricing": {
     "model": "free",
