@@ -87,7 +87,7 @@ in the guide; the conformance mock flattens instead (both pass its validators). 
   ignored.
 
 **History** (`POST /objects/history`): an in-memory ring per element (leaf on every change; composition once per
-change batch), trimmed to `historyMinutes` (120) and `historyMaxPoints` (7200); starts empty at container start.
+change batch), trimmed to `historyMinutes` (120) and `historyMaxPoints` (7200); starts empty when the simulator starts.
 `values` newest first (guide and demo). With `maxDepth` ≠ 1 a composition adds `components: { <childId>: { values } }`,
 the demo's shape, since 1.0 leaves it undefined (`issues/history-components-shape-undefined.md`). `startTime` /
 `endTime` required; reversed range is swapped. Objects that never hold data (enterprise, site, area, work cell)

@@ -11,7 +11,7 @@ Hand checks: [ACCEPTANCE.md](ACCEPTANCE.md).
 
 | | |
 |---|---|
-| i3X API | container `:8000/v1`, on plant-floor `http://172.30.0.71:8000/v1` (hostname `i3x-line3`), host `http://localhost:8071/v1` |
+| i3X API | `http://localhost:8071/v1` under the fuuz-sim app (`PROTOCOL_PORT`, default 8000 from source); the gateway reaches it at `http://host.docker.internal:8071/v1` |
 | Config UI + control API | host `http://localhost:7071` |
 | Preset | `packaging-line-3`: 18 objects + 70 leaf data points, 19 object types, 3 namespaces |
 
@@ -57,7 +57,7 @@ curl.exe -X POST http://localhost:8071/v1/objects/value -H "Content-Type: applic
 | `GET /namespaces`, `/objecttypes`, `/relationshiptypes` (+ `POST …/query`) | the type system; equipment types inherit `packaging-machine-type` (`related.InheritsFrom`) |
 | `GET /objects[?root&typeElementId&includeMetadata]`, `POST /objects/list`, `/objects/related` | objects; metadata carries `relationships` (HasParent / HasChildren / HasComponent / ComponentOf / SuppliesTo / SuppliedBy / Monitors / MonitoredBy) |
 | `POST /objects/value` | VQT; a composition's value is `{ attribute: value }`; `maxDepth` 0 / N adds `components` |
-| `POST /objects/history` | newest first, last 120 min in memory (from container start) |
+| `POST /objects/history` | newest first, last 120 min in memory (from simulator start) |
 | `PUT /objects/value` | writes any leaf or composition (`writeMode: override`): the set point `cbus-l3-filler-speed-setpoint` keeps the value, simulated values take it as an override and move on; `writeMode: writable` allows only writable leaves |
 | `PUT /objects/history` | creates or replaces records in the server's in-memory history (`historyWrites: off` → 501) |
 | `POST /subscriptions`, `/register`, `/sync`, `/stream`, `/list`, `/unregister`, `/delete` | clientId-scoped subscriptions, sequence-numbered sync with acknowledgement, SSE stream |
@@ -68,7 +68,7 @@ Element ids are readable and stable: `cbus-l3` (the line), `cbus-l3-filler`, `cb
 ## CESMII conformance
 
 The official CESMII conformance suite (`conformance-tests` in github.com/cesmii/i3X, branch `1.0`) grades this
-server **Full 1.0 Compliance** (2026-11-29, against the container on plant-floor):
+server **Full 1.0 Compliance** (2026-11-29, against the simulator):
 - **No auth:** 55 passed, 0 failed, 3 skipped, 2 warnings (CORE-05 plain HTTP, CORE-06 no auth).
 - **With `I3X_LINE3_TOKEN` set and `--token`:** 56 passed, 0 failed, 3 skipped, 1 warning (CORE-05).
 
@@ -102,7 +102,6 @@ always open), `stream` (`allow` / `refuse` → 501), `historyMinutes`, `historyM
 ```powershell
 node src/main.mjs                      # UI http://localhost:8080, i3X http://localhost:8000/v1
 npm test                               # 24 tests over HTTP: discovery, values, history, writes, faults, auth, subscriptions, SSE
-docker compose up -d --build            # from source, on the plant-floor network
 ```
 
 ## How Fuuz can consume it
@@ -111,8 +110,8 @@ Fuuz has no i3X driver; the gateway's **HTTP Client** driver reaches it, the sam
 read (see `../mtconnect-cnc/fuuz/README.md` for the full working pattern: devices, edge poll flow, HTTP
 Server ingest, package). The Fuuz package is [fuuz/](https://github.com/Fuuz-Deployment/fuuz-plant-sim/tree/main/sims/apps/i3x-packaging/fuuz/README.md) (`simsI3x`): the snapshot poll below.
 
-1. **Device:** an HTTP Client device on the `plant-floor` gateway with base URL `http://i3x-line3:8000/v1`
-   (or `http://172.30.0.71:8000/v1`), plus an `Authorization: Bearer …` header if a token is set.
+1. **Device:** an HTTP Client device on the `sims-gateway` gateway with base URL `http://host.docker.internal:8071/v1`
+   (the gateway runs in Docker; the simulator listens on the host), plus an `Authorization: Bearer …` header if a token is set.
 2. **Discovery, once:** an edge or backend flow calls `GET /objects?includeMetadata=true` and
    `GET /objecttypes` and maps them to Fuuz records (the ISA-95 `enterprise/site/area/production-line/work-cell`
    types map straight to MES locations and work centers; equipment types to asset classes; `SuppliesTo` gives

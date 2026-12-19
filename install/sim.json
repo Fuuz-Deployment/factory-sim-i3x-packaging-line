@@ -11,5 +11,16 @@
   "needs": [],
   "bundles": [
     "protocols"
-  ]
+  ],
+  "env": {
+    "PRESET": "packaging-line-3",
+    "PROTOCOL_PORT": "8071",
+    "ADVERTISE_HOST": "localhost",
+    "ADVERTISE_PORT": "8071"
+  },
+  "fuuz": {
+    "package": "Plant Sim i3X Packaging Line",
+    "packageVersion": "1.1.4",
+    "dashboardRoute": "/simsI3x/plantSimI3XPackagingLineDashboard"
+  }
 }
